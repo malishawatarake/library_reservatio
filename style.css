@@ -1,0 +1,219 @@
+/* Futuristic Dark Theme Variable Palette */
+:root {
+    --bg-deep: #0f172a;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --neon-blue: #38bdf8;
+    --neon-green: #4ade80;
+    --neon-red: #fb7185;
+    --neon-purple: #8b5cf6;
+    --text-glow: #f1f5f9;
+    --border-glass: rgba(255, 255, 255, 0.1);
+}
+
+/* General Page Styling */
+body { 
+    font-family: 'Inter', 'Segoe UI', sans-serif; 
+    background: radial-gradient(circle at top right, #1e293b, #0f172a); 
+    color: var(--text-glow); 
+    padding: 40px; 
+    line-height: 1.6;
+    min-height: 100vh;
+    margin: 0;
+}
+
+h2, h3 { 
+    color: var(--neon-blue); 
+    text-transform: uppercase; 
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* AI Insight Box with Scanning Effect */
+.ai-insight-box { 
+    background: var(--glass-bg); 
+    backdrop-filter: blur(12px); 
+    border: 1px solid var(--border-glass); 
+    border-left: 6px solid var(--neon-blue); 
+    padding: 20px; 
+    margin-bottom: 30px; 
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-insight-box::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.05), transparent);
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+
+/* Seat Grid Styling */
+#seat-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 20px;
+    background: var(--glass-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border-glass);
+    max-width: 800px;
+    margin: auto;
+}
+
+.seat { 
+    width: 70px; 
+    height: 70px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 14px; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8em;
+    animation: fadeIn 0.6s ease forwards;
+    opacity: 0;
+}
+
+.Available { 
+    background: rgba(74, 222, 128, 0.1); 
+    color: var(--neon-green); 
+    border-color: var(--neon-green);
+    cursor: pointer; 
+}
+
+.Available:hover { 
+    transform: scale(1.15) translateY(-5px); 
+    box-shadow: 0 0 20px var(--neon-green);
+    background-color: var(--neon-green);
+    color: #000;
+}
+
+.Reserved { 
+    background-color: rgba(251, 113, 133, 0.05); 
+    color: var(--neon-red); 
+    border-color: #334155;
+    cursor: not-allowed; 
+    opacity: 0.4;
+}
+
+/* --- UPDATED NAVIGATION: BUTTONS INSTEAD OF UNDERLINES --- */
+.user-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 40px;
+    font-family: 'Inter', sans-serif;
+    background: transparent !important;
+    border: none !important;
+}
+
+.system-status {
+    color: #00d4ff;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+}
+
+.username-display {
+    color: #ffffff;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* Base Button Style */
+.user-nav a {
+    text-decoration: none !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 12px;
+    border: 1px solid transparent;
+}
+
+/* CORE_ADMIN Button Styling */
+.admin-btn {
+    color: var(--neon-purple) !important;
+    border-color: var(--neon-purple) !important;
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.admin-btn:hover {
+    background: var(--neon-purple) !important;
+    color: white !important;
+    box-shadow: 0 0 15px var(--neon-purple);
+    transform: translateY(-2px);
+}
+
+/* TERMINATE_LOG Button Styling */
+.logout-btn {
+    color: var(--neon-red) !important;
+    border-color: var(--neon-red) !important;
+    background: rgba(251, 113, 133, 0.05);
+}
+
+.logout-btn:hover {
+    background: var(--neon-red) !important;
+    color: white !important;
+    box-shadow: 0 0 15px var(--neon-red);
+    transform: translateY(-2px);
+}
+
+/* Banner Styling */
+.timer-banner {
+    background: rgba(241, 196, 15, 0.15) !important;
+    border: 1px solid #f1c40f !important;
+    color: #f1c40f !important;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Legend Styling */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 25px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px currentColor; /* Makes the dot glow */
+}

@@ -1,0 +1,1 @@
+suggest_seat(2, 'social'). suggest_seat(2, 'charger'). suggest_seat(4, 'social'). suggest_seat(4, 'window'). suggest_seat(5, 'quiet'). suggest_seat(5, 'window'). 
